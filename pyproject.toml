@@ -4,4 +4,12 @@ version = "0.1.0"
 description = "Add your description here"
 readme = "README.md"
 requires-python = ">=3.14"
-dependencies = []
+dependencies = [
+    "cython>=3.2.5",
+    "matplotlib>=3.11.0",
+    "mpi4py>=4.1.2",
+    "numexpr>=2.14.1",
+    "numpy>=2.5.0",
+    "scalene>=2.3.0",
+    "scipy>=1.18.0",
+]
