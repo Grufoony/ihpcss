@@ -1,3 +1,20 @@
+# TEX-generated files
+*.aux
+*.bbl
+*.blg
+*.brf
+*.log
+*.nav
+*.out
+*.snm
+*.toc
+*.vrb
+*.fls
+*.fdb_latexmk
+*.bcf
+*.run.xml
+*.synctex.gz
+
 # Python-generated files
 __pycache__/
 *.py[oc]
