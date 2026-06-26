@@ -1,0 +1,55 @@
+\begin{tikzpicture}[
+		car/.pic={
+				\fill[black] (-0.25, 0.1) circle (0.08);
+				\fill[black] (0.25, 0.1) circle (0.08);
+				\draw[fill=blue!30, rounded corners=1pt] (-0.4, 0.15) rectangle (0.4, 0.4);
+				\draw[fill=blue!10, rounded corners=1pt] (-0.3, 0.4) -- (-0.2, 0.6) -- (0.1, 0.6) -- (0.2, 0.4) -- cycle;
+			}
+	]
+	% Parameters
+	\def\roadLength{12}
+	\def\laneWidth{1.5}
+	\def\roadWidth{4.5}
+
+	% Road background
+	\fill[gray!30] (0,0) rectangle (\roadLength,\roadWidth);
+
+	% Lane markings
+	\draw[dashed, white, line width=1pt] (0,\laneWidth) -- (\roadLength,\laneWidth);
+	\draw[dashed, white, line width=1pt] (0,2*\laneWidth) -- (\roadLength,2*\laneWidth);
+
+	% Road borders
+	\draw[white, line width=2pt] (0,0) -- (\roadLength,0);
+	\draw[white, line width=2pt] (0,\roadWidth) -- (\roadLength,\roadWidth);
+
+	% Moving vehicles (left part)
+	\pic at (1.2,0.35) {car};
+	\pic at (3.0,0.35) {car};
+	\pic at (5.0,0.35) {car};
+
+	\pic at (2.0,1.85) {car};
+	\pic at (4.0,1.85) {car};
+	\pic at (6.0,1.85) {car};
+
+	\pic at (1.5,3.35) {car};
+	\pic at (3.8,3.35) {car};
+	\pic at (5.8,3.35) {car};
+
+	% Waiting queues near exit (right part)
+	\pic at (9.2,0.35) {car};
+	\pic at (10.3,0.35) {car};
+	\pic at (11.4,0.35) {car};
+
+	\pic at (8.1,1.85) {car};
+	\pic at (9.2,1.85) {car};
+	\pic at (10.3,1.85) {car};
+	\pic at (11.4,1.85) {car};
+
+	\pic at (9.2,3.35) {car};
+	\pic at (10.3,3.35) {car};
+	\pic at (11.4,3.35) {car};
+
+	% Labels and arrows
+	\draw[<->, line width=0.4mm] (0,5.0) -- node[above, font=\small] {Moving queue} (8,5.0);
+	\draw[<->, line width=0.4mm] (8,5.0) -- node[above, font=\small] {Exit queues} (12,5.0);
+\end{tikzpicture}
