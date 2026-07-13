@@ -25,3 +25,5 @@ wheels/
 
 # Virtual environments
 .venv
+# Binary files
+bin/
